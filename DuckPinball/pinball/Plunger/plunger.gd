@@ -7,11 +7,11 @@ extends Node2D
 
 @export var launch_direction: Vector2 = Vector2.UP
 
-@export var min_launch_power: float = 500.0
-@export var max_launch_power: float = 2200.0
+@export var min_launch_power: float = 800.0
+@export var max_launch_power: float = 2700.0
 
 @export var max_charge_time: float = 1.2
-@export var pull_distance: float = 24.0
+@export var pull_distance: float = 150.0
 @export var return_speed: float = 5000.0
 
 # --------------------------------

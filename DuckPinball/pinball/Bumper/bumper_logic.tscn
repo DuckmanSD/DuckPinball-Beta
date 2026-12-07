@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cpjkjpbntjh2o"]
 
 [ext_resource type="Script" uid="uid://kk480gfk6u7h" path="res://Bumper/bumper.gd" id="1_felm8"]
-[ext_resource type="Texture2D" uid="uid://iqy3exony85n" path="res://Sprites/icon.svg" id="2_2xps4"]
+[ext_resource type="Texture2D" uid="uid://cyr6co0dwcv2t" path="res://Sprites/Pinball-blueprint_0000s_0001_round-bumper.png" id="2_mofbj"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hppnq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lyx0i"]
 size = Vector2(121, 119)
@@ -12,11 +14,13 @@ radius = 105.04285
 [node name="BumperLogic" type="Node2D" unique_id=1090878073]
 
 [node name="Bumper" type="StaticBody2D" parent="." unique_id=810034603 node_paths=PackedStringArray("kick_area") groups=["ball"]]
+physics_material_override = SubResource("PhysicsMaterial_hppnq")
 script = ExtResource("1_felm8")
+kick_force = 1500.0
 kick_area = NodePath("KickArea")
 
 [node name="Sprite2D" type="Sprite2D" parent="Bumper" unique_id=85541518]
-texture = ExtResource("2_2xps4")
+texture = ExtResource("2_mofbj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bumper" unique_id=2055149439]
 position = Vector2(0.5, 1.5)
@@ -26,6 +30,7 @@ shape = SubResource("RectangleShape2D_lyx0i")
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bumper/KickArea" unique_id=1424139618]
+position = Vector2(-12, 6)
 shape = SubResource("CircleShape2D_lyx0i")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Bumper/KickArea" unique_id=1175510241]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dyf3gm5t25ylr"]
 
 [ext_resource type="Script" uid="uid://bbeokynk58mdf" path="res://Plunger/plunger.gd" id="1_wvyc2"]
-[ext_resource type="Texture2D" uid="uid://iqy3exony85n" path="res://Sprites/icon.svg" id="2_xw2bf"]
+[ext_resource type="Texture2D" uid="uid://mb7pqy87eld7" path="res://Sprites/dolphin-plunger.png" id="2_1aca7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lyx0i"]
 size = Vector2(341, 257)
@@ -13,9 +13,10 @@ size = Vector2(124, 311)
 script = ExtResource("1_wvyc2")
 
 [node name="PlungerSprite" type="Sprite2D" parent="." unique_id=107419522 groups=["ball"]]
-position = Vector2(0, 98)
-scale = Vector2(1, 2.53125)
-texture = ExtResource("2_xw2bf")
+z_index = 4
+position = Vector2(2, -4.999998)
+scale = Vector2(0.79710144, 0.8330751)
+texture = ExtResource("2_1aca7")
 
 [node name="BallDetector" type="Area2D" parent="." unique_id=1210047101 groups=["ball"]]
 position = Vector2(0, -105)
@@ -28,5 +29,5 @@ shape = SubResource("RectangleShape2D_lyx0i")
 [node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1702830316]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1046628644]
-position = Vector2(3, 96.5)
+position = Vector2(3, 84)
 shape = SubResource("RectangleShape2D_mc4qy")

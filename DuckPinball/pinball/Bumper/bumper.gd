@@ -1,6 +1,6 @@
 extends StaticBody2D
 
-@export var kick_force: float = 500.0
+@export var kick_force: float = 1200.0
 @export var kick_area: Area2D
 @export var animation_player: AnimationPlayer
 @export var audio_player: AudioStreamPlayer2D
