@@ -29,6 +29,8 @@ func kick_ball(ball: RigidBody2D):
 	# 2. Apply the impulse
 	# We use apply_central_impulse to give it that "pop" feel
 	ball.apply_central_impulse(direction * kick_force)
+	Juice.flash($RightBumper)
+	Juice.shake(6.0)
 	
 	# 3. Visual and Audio Feedback
 	if animation_player:

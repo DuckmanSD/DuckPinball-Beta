@@ -137,6 +137,7 @@ func launch_ball(power: float) -> void:
 	ball.apply_central_impulse(direction * power)
 
 	print("Ball launched! Power: ", power)
+	Juice.shake(6.0)
 
 	ball = null
 	ball_loaded = false

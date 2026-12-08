@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://hc1ha7c0j84r" path="res://Sprites/Pinball-blueprint_0000s_0000s_0000_Right-LowerBumper.png" id="2_a4t6w"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hppnq"]
+bounce = 0.25
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7fuhg"]
 radius = 27.20295
@@ -16,7 +17,7 @@ script = ExtResource("1_gi2sr")
 kick_force = 1500.0
 kick_area = NodePath("KickArea")
 
-[node name="Sprite2D" type="Sprite2D" parent="Bumper" unique_id=85541518]
+[node name="RightBumper" type="Sprite2D" parent="Bumper" unique_id=85541518]
 texture = ExtResource("2_a4t6w")
 
 [node name="KickArea" type="Area2D" parent="Bumper" unique_id=151846262 groups=["ball"]]
