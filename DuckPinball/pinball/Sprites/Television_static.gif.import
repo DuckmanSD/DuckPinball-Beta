@@ -1,0 +1,16 @@
+[remap]
+
+importer="texture_gif"
+importer_version=2
+type="GIFTexture"
+uid="uid://bd4ul8ebigchv"
+path="res://.godot/imported/Television_static.gif-137aed88b0f098e1ddf0f2cbbd128bf1.res"
+
+[deps]
+
+source_file="res://Sprites/Television_static.gif"
+dest_files=["res://.godot/imported/Television_static.gif-137aed88b0f098e1ddf0f2cbbd128bf1.res"]
+
+[params]
+
+storage/compress=true

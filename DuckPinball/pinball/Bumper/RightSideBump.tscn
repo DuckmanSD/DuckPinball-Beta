@@ -24,7 +24,37 @@ texture = ExtResource("2_a4t6w")
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bumper/KickArea" unique_id=1424139618]
-position = Vector2(-12.000003, -4)
+position = Vector2(9.999998, -73.00001)
+rotation = 0.2617994
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("CircleShape2D_7fuhg")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Bumper/KickArea" unique_id=777757568]
+position = Vector2(36, -116)
+rotation = 0.2617994
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("CircleShape2D_7fuhg")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Bumper/KickArea" unique_id=2096169004]
+position = Vector2(-14.000008, -26.999996)
+rotation = 0.2617994
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("CircleShape2D_7fuhg")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Bumper/KickArea" unique_id=1170454275]
+position = Vector2(-29.000004, 14.000001)
+rotation = 0.2617994
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("CircleShape2D_7fuhg")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Bumper/KickArea" unique_id=1491261353]
+position = Vector2(-41.000004, 65.00001)
+rotation = 0.2617994
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("CircleShape2D_7fuhg")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Bumper/KickArea" unique_id=1084051733]
+position = Vector2(-56.000004, 112)
 rotation = 0.2617994
 scale = Vector2(0.9999997, 0.9999997)
 shape = SubResource("CircleShape2D_7fuhg")
@@ -35,6 +65,7 @@ shape = SubResource("CircleShape2D_7fuhg")
 position = Vector2(11, 11)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Bumper" unique_id=1990982575]
+position = Vector2(2, 4)
 polygon = PackedVector2Array(43, -193, -96, 173, -66, 196, 95, 88, 93, -178, 70, -199)
 
 [connection signal="body_entered" from="Bumper/KickArea" to="Bumper" method="_on_kick_area_body_entered"]

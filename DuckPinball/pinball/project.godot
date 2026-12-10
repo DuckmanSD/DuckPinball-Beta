@@ -13,6 +13,7 @@ config_version=5
 config/name="Pinball"
 run/main_scene="res://pinball.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/bg_color=Color(0.19589841, 0.0006625198, 0.3505691, 1)
 config/icon="res://Sprites/icon.svg"
 
 [autoload]
@@ -22,6 +23,7 @@ Juice="*uid://bck2oqb3hewmx"
 
 [display]
 
+window/size/borderless=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
