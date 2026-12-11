@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://c4y7lx6m6ud3x"]
+
+[ext_resource type="Texture2D" uid="uid://c6v3u85ji6qy3" path="res://Sprites/first-loop.png" id="1_5wdjv"]
+[ext_resource type="Script" uid="uid://bsas2trlnjtra" path="res://ramp_entry_point.gd" id="2_uq1p1"]
+[ext_resource type="Script" uid="uid://cxkkn1trxov4h" path="res://RampExitPoint.gd" id="3_w0huv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k0rxo"]
+radius = 120.26637
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lyx0i"]
+radius = 79.22752
+
+[node name="Ramp" type="Node2D" unique_id=54497510]
+
+[node name="Ramp" type="RigidBody2D" parent="." unique_id=434993086]
+freeze = true
+freeze_mode = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Ramp" unique_id=448947272]
+texture = ExtResource("1_5wdjv")
+
+[node name="Inner Collision" type="CollisionPolygon2D" parent="Ramp" unique_id=1712744705]
+light_mask = 3
+polygon = PackedVector2Array(-678, 595, -739, 487, -788, 377, -837, 208, -874, -9, -892, -191, -865, -333, -810, -429, -733, -498, -624, -549, 663, -471, 743, -459, 810, -424, 839, -387, 865, -332, 882, -250, 892, -110, 892, -35, 878, 67, 846, 149, 817, 202, 739, 261, 698, 301, 553, 363, 535, 374, 481, 444, 467, 430, 535, 355, 699, 278, 810, 188, 865, 52, 879, -97, 864, -254, 830, -373, 793, -420, 732, -446, 659, -459, -629, -535, -722, -486, -797, -422, -854, -323, -885, -192, -867, -18, -828, 199, -779, 364, -663, 588)
+
+[node name="outer collsion" type="CollisionPolygon2D" parent="Ramp" unique_id=1062147691]
+polygon = PackedVector2Array(679, 608, 760, 523, 802, 438, 886, 372, 949, 300, 1011, 189, 1049, 85, 1059, -31, 1056, -162, 1047, -296, 1024, -397, 972, -488, 918, -549, 851, -593, 764, -622, 648, -642, 460, -656, -603, -713, -652, -714, -714, -695, -776, -666, -849, -619, -928, -548, -977, -488, -1026, -374, -1054, -268, -1059, -150, -1050, -40, -1028, 118, -976, 332, -941, 444, -889, 565, -807, 693, -780, 706, -796, 718, -831, 714, -949, 518, -1032, 211, -1076, -56, -1076, -326, -978, -539, -794, -689, -647, -746, 9, -707, 640, -673, 793, -644, 902, -598, 987, -512, 1042, -409, 1061, -320, 1074, -209, 1074, -27, 1063, 89, 1023, 200, 958, 308, 890, 385, 811, 455, 771, 536, 693, 625)
+
+[node name="RampEntryPoint" type="Area2D" parent="Ramp" unique_id=2064156428 groups=["ball"]]
+position = Vector2(641, 463)
+script = ExtResource("2_uq1p1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ramp/RampEntryPoint" unique_id=202056681]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(21, -19)
+shape = SubResource("CircleShape2D_k0rxo")
+
+[node name="RampExitPoint" type="Area2D" parent="Ramp" unique_id=1111551175 groups=["ball"]]
+script = ExtResource("3_w0huv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ramp/RampExitPoint" unique_id=1800739409]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(-793, 564)
+shape = SubResource("CircleShape2D_lyx0i")

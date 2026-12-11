@@ -2,7 +2,7 @@ extends RigidBody2D
 
 signal ball_lost 
 
-# The starting position of your plunger (adjust these coordinates!)
+# The starting position of your plunger 
 @export var start_position: Vector2 = Vector2(200, 500)
 
 func reset_ball():
@@ -19,7 +19,6 @@ func reset_ball():
 # This function triggers when the ball enters the Drain area
 func _on_drain_body_entered(body: Node2D) -> void:
 	print("ball hit drain")
-	# Check if the object that entered the drain is actually the ball
-	# Using "ball" (lowercase) because that's what you used in your previous code
+	
 	if body.name == "ball":
 		ball_lost.emit() # <--- THIS IS THE MISSING LINE

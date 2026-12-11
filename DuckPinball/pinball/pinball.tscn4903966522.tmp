@@ -1,0 +1,307 @@
+[gd_scene format=3 uid="uid://d1fiyiou002rq"]
+
+[ext_resource type="Script" uid="uid://cye6lwkamck5a" path="res://Flippers/left_flipper.gd" id="1_e78sp"]
+[ext_resource type="Script" uid="uid://c21svx24vn8kv" path="res://GameManagement/GameManager.gd" id="1_q2wd1"]
+[ext_resource type="Script" uid="uid://bdsmigh4b2o11" path="res://addons/godot_retro/effects/compositor/lens_distortion_effect.gd" id="2_4da2q"]
+[ext_resource type="Script" uid="uid://ciacy31l7ebqw" path="res://Flippers/right_flipper.gd" id="2_48gu3"]
+[ext_resource type="Script" uid="uid://brj5m3ney5x5v" path="res://Scoring/scorelabel.gd" id="2_xi5f0"]
+[ext_resource type="Texture2D" uid="uid://bnnc4vts3kw0q" path="res://Sprites/water-background.jpg" id="4_10vck"]
+[ext_resource type="Texture2D" uid="uid://d35m3ic8t87y6" path="res://Sprites/pinball.png" id="4_t6ii5"]
+[ext_resource type="Texture2D" uid="uid://dnnf8dy27fgo0" path="res://Sprites/GL_1.png" id="5_10vck"]
+[ext_resource type="PackedScene" uid="uid://dyf3gm5t25ylr" path="res://Plunger/plunger.tscn" id="6_ia8el"]
+[ext_resource type="Texture2D" uid="uid://cvroe4ewiue38" path="res://Sprites/Pinball-blueprint_0000s_0000s_0003_Left-Flipper.png" id="6_l3bw0"]
+[ext_resource type="Script" uid="uid://dfrxyl68jgp3u" path="res://Ball/ball.gd" id="6_qlygp"]
+[ext_resource type="Texture2D" uid="uid://cyfejjcdggw6h" path="res://Sprites/Pinball-blueprint_0000s_0000s_0004_Right-Flipper.png" id="8_hppnq"]
+[ext_resource type="Script" uid="uid://des1pixs6lhve" path="res://Drain/drain.gd" id="9_q2wd1"]
+[ext_resource type="PackedScene" uid="uid://cqbrmg0rt6rix" path="res://Bumper/LeftSideBumper.tscn" id="13_10vck"]
+[ext_resource type="PackedScene" uid="uid://0mldh1ugnx21" path="res://Bumper/RightSideBump.tscn" id="14_4da2q"]
+[ext_resource type="Texture2D" uid="uid://dbssj7pmox2id" path="res://Sprites/Pinball-blueprint_0000s_0000s_0002_flipper-rail.png" id="14_hppnq"]
+[ext_resource type="Texture2D" uid="uid://c6v3u85ji6qy3" path="res://Sprites/first-loop.png" id="17_7p18o"]
+[ext_resource type="Script" uid="uid://bsas2trlnjtra" path="res://ramp_entry_point.gd" id="18_5wbyi"]
+[ext_resource type="Script" uid="uid://cxkkn1trxov4h" path="res://RampExitPoint.gd" id="19_maxqo"]
+
+[sub_resource type="Environment" id="Environment_10vck"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_4da2q"]
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_10vck"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("2_4da2q")
+metadata/_custom_type_script = "uid://bdsmigh4b2o11"
+
+[sub_resource type="Compositor" id="Compositor_k0rxo"]
+resource_local_to_scene = true
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_10vck")])
+
+[sub_resource type="SystemFont" id="SystemFont_l3bw0"]
+subpixel_positioning = 0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dlyx"]
+friction = 0.1
+bounce = 0.03
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lyx0i"]
+radius = 151.53363
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iej7c"]
+size = Vector2(288, 59)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyx0i"]
+size = Vector2(279.5, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qlygp"]
+size = Vector2(976, 396.25)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bp7bh"]
+radius = 84.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e1dx8"]
+radius = 91.197586
+
+[node name="Pinball" type="Node2D" unique_id=508254275 groups=["ball"]]
+script = ExtResource("1_q2wd1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=530848270]
+environment = SubResource("Environment_10vck")
+camera_attributes = SubResource("CameraAttributesPractical_4da2q")
+compositor = SubResource("Compositor_k0rxo")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1635837864]
+
+[node name="lives" type="Label" parent="UI" unique_id=80996275]
+anchors_preset = -1
+anchor_left = 0.025
+anchor_top = 0.032
+anchor_right = 0.29000002
+anchor_bottom = 0.28100002
+offset_left = 2334.2
+offset_top = 1940.264
+offset_right = 2343.92
+offset_bottom = 1834.912
+theme_override_fonts/font = SubResource("SystemFont_l3bw0")
+theme_override_font_sizes/font_size = 24
+script = ExtResource("2_xi5f0")
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1481585710]
+position = Vector2(-2286.5, -1570.9999)
+scale = Vector2(0.9802186, 0.9944424)
+texture = ExtResource("4_10vck")
+
+[node name="Outer Barrior" type="RigidBody2D" parent="." unique_id=385133769]
+position = Vector2(-11, -4)
+freeze = true
+freeze_mode = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Outer Barrior" unique_id=1352944319]
+position = Vector2(-2273, -1572)
+texture = ExtResource("5_10vck")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Outer Barrior" unique_id=772294861]
+polygon = PackedVector2Array(-3152, -3340, -3150, -3880, -3138, -3977, -3078, -4083, -2996, -4163, -2891, -4223, -2735, -4233, -1840, -4239, -1696, -4204, -1634, -4122, -1534, -3979, -1530, -3861, -1532, -3459, -1542, -3385, -1546, -3325, -1587, -3245, -1649, -3188, -1688, -3169, -1716, -3124, -1583, -3021, -1488, -2941, -1265, -2949, -1246, -3578, -1285, -4330, -3312, -4344, -3339, -3625, -3319, -2196, -3039, -2239, -2988, -2339, -2731, -2701, -2715, -2726, -2737, -2750, -3095, -3060, -3138, -3138, -3152, -3198)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Outer Barrior" unique_id=2082324913]
+polygon = PackedVector2Array(-2669, -1231, -2624, -1266, -2827, -1512, -2848, -1515, -2860, -1495, -2846, -1446)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Outer Barrior" unique_id=753994783]
+polygon = PackedVector2Array(-2018, -1266, -1975, -1231, -1802, -1451, -1794, -1487, -1816, -1517, -1839, -1505)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Outer Barrior" unique_id=1772856578]
+polygon = PackedVector2Array(-3264, -2247, -3036, -2247, -3042, -2192, -3043, -2101, -3015, -2009, -2957, -1864, -2933, -1795, -2933, -1687, -2942, -1638, -2966, -1591, -3091, -1450, -3130, -1388, -3144, -1329, -3150, -956, -3152, -343, -3148, 348, -3139, 413, -3122, 471, -3079, 507, -2599, 861, -2552, 878, -2498, 895, -2501, 1090, -2177, 1086, -2183, 889, -2134, 889, -1577, 490, -1542, 443, -1530, 374, -1530, -1315, -1566, -1422, -1654, -1521, -1748, -1630, -1755, -1778, -1716, -1898, -1675, -2020, -1682, -2213, -1722, -2314, -1853, -2473, -1980, -2633, -2040, -2687, -2046, -2713, -1793, -3026, -1515, -2796, -1500, -2760, -1485, -2696, -1476, -2631, -1478, 548, -1345, 552, -1341, -2631, -1362, -2730, -1405, -2856, -1478, -2936, -1699, -3107, -1294, -3013, -1255, 1255, -3221, 1214, -3495, 919)
+
+[node name="ball" type="RigidBody2D" parent="." unique_id=1270585292 groups=["ball"]]
+position = Vector2(-1421, 218)
+collision_layer = 3
+collision_mask = 3
+mass = 0.7
+physics_material_override = SubResource("PhysicsMaterial_7dlyx")
+gravity_scale = 1.3
+lock_rotation = true
+continuous_cd = 2
+script = ExtResource("6_qlygp")
+
+[node name="Sprite2D" type="Sprite2D" parent="ball" unique_id=553718818 groups=["ball"]]
+position = Vector2(-1, 2)
+scale = Vector2(0.13870259, 0.13870259)
+texture = ExtResource("4_t6ii5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ball" unique_id=434299614 groups=["ball"]]
+position = Vector2(0, 4)
+scale = Vector2(0.205, 0.205)
+shape = SubResource("CircleShape2D_lyx0i")
+
+[node name="Camera2D" type="Camera2D" parent="ball" unique_id=849397514]
+position = Vector2(-1, 0)
+zoom = Vector2(0.635, 0.635)
+limit_enabled = false
+limit_left = 0
+position_smoothing_enabled = true
+
+[node name="TopRightFlipper" type="AnimatableBody2D" parent="." unique_id=900806449]
+position = Vector2(-2021, -2713)
+script = ExtResource("2_48gu3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopRightFlipper" unique_id=1906098507]
+position = Vector2(-114, 4.5)
+shape = SubResource("RectangleShape2D_iej7c")
+
+[node name="Sprite2D" type="Sprite2D" parent="TopRightFlipper/CollisionShape2D" unique_id=208719108]
+position = Vector2(-0.56103516, -2.846161)
+rotation = 0.5235988
+scale = Vector2(0.96923894, 1.0264722)
+texture = ExtResource("8_hppnq")
+
+[node name="TopLeftFlipper" type="AnimatableBody2D" parent="." unique_id=97631649]
+position = Vector2(-2747, -2721)
+script = ExtResource("1_e78sp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopLeftFlipper" unique_id=1298647014]
+position = Vector2(108.25, -5)
+shape = SubResource("RectangleShape2D_lyx0i")
+
+[node name="Sprite2D" type="Sprite2D" parent="TopLeftFlipper/CollisionShape2D" unique_id=873264221]
+position = Vector2(-8.353096, 0.90470123)
+rotation = -0.5235988
+scale = Vector2(0.94889283, 1.0327542)
+texture = ExtResource("6_l3bw0")
+
+[node name="Bottom Left Flipper" type="AnimatableBody2D" parent="." unique_id=2021896797]
+position = Vector2(-2625, 644)
+script = ExtResource("1_e78sp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom Left Flipper" unique_id=1442242614]
+position = Vector2(108.25, -5)
+shape = SubResource("RectangleShape2D_lyx0i")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bottom Left Flipper/CollisionShape2D" unique_id=49997076]
+position = Vector2(-3.2499924, -3.0000076)
+rotation = -0.5235988
+scale = Vector2(1.0372752, 1.1289476)
+texture = ExtResource("6_l3bw0")
+
+[node name="Bottom Right Flipper" type="AnimatableBody2D" parent="." unique_id=1730876521]
+position = Vector2(-2044, 637)
+script = ExtResource("2_48gu3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom Right Flipper" unique_id=1334790422]
+position = Vector2(-114, 4.5)
+shape = SubResource("RectangleShape2D_iej7c")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bottom Right Flipper/CollisionShape2D" unique_id=1570996953]
+position = Vector2(1.0000005, -3.4999924)
+rotation = 0.5235988
+scale = Vector2(1.1250001, 1.1914309)
+texture = ExtResource("8_hppnq")
+
+[node name="lower flipper rails" type="RigidBody2D" parent="." unique_id=356484281]
+position = Vector2(-2374, -1036)
+freeze = true
+freeze_mode = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="lower flipper rails" unique_id=623431880]
+position = Vector2(35, 1437)
+texture = ExtResource("14_hppnq")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="lower flipper rails" unique_id=468037928]
+position = Vector2(16, 2)
+polygon = PackedVector2Array(612, 1428, 280, 1652, 269, 1692, 317, 1708, 346, 1698, 643, 1501, 651, 1470, 655, 1173, 633, 1171, 631, 1420)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="lower flipper rails" unique_id=1665702814]
+position = Vector2(8, -8)
+polygon = PackedVector2Array(-558, 1449, -253, 1656, -253, 1692, -299, 1710, -617, 1503, -629, 1470, -623, 1177, -602, 1192, -602, 1397, -585, 1432)
+
+[node name="BumperLogic" parent="." unique_id=46879001 instance=ExtResource("13_10vck")]
+position = Vector2(-2749, 291)
+
+[node name="BumperLogic2" parent="." unique_id=68916387 instance=ExtResource("14_4da2q")]
+position = Vector2(-1901, 272)
+
+[node name="Mid Left Flipper2" type="AnimatableBody2D" parent="." unique_id=1645952967]
+position = Vector2(-2665, -1264)
+script = ExtResource("1_e78sp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mid Left Flipper2" unique_id=1313337420]
+position = Vector2(108.25, -5)
+shape = SubResource("RectangleShape2D_lyx0i")
+
+[node name="Sprite2D" type="Sprite2D" parent="Mid Left Flipper2/CollisionShape2D" unique_id=1762516105]
+position = Vector2(-3.2499924, -3.0000076)
+rotation = -0.5235988
+scale = Vector2(1.0372752, 1.1289476)
+texture = ExtResource("6_l3bw0")
+
+[node name="Mid Right Flipper2" type="AnimatableBody2D" parent="." unique_id=1989854211]
+position = Vector2(-1988, -1274)
+script = ExtResource("2_48gu3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mid Right Flipper2" unique_id=61000321]
+position = Vector2(-114, 4.5)
+shape = SubResource("RectangleShape2D_iej7c")
+
+[node name="Sprite2D" type="Sprite2D" parent="Mid Right Flipper2/CollisionShape2D" unique_id=262551435]
+position = Vector2(1.0000005, -3.4999924)
+rotation = 0.5235988
+scale = Vector2(1.1250001, 1.1914309)
+texture = ExtResource("8_hppnq")
+
+[node name="drain" type="Area2D" parent="." unique_id=742490535]
+position = Vector2(16, -278)
+script = ExtResource("9_q2wd1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="drain" unique_id=127759995 groups=["ball"]]
+position = Vector2(-2364, 1255)
+shape = SubResource("RectangleShape2D_qlygp")
+
+[node name="Plunger" parent="." unique_id=1942731168 instance=ExtResource("6_ia8el")]
+position = Vector2(-1429, 760)
+
+[node name="PlungerSpawn" type="Marker2D" parent="." unique_id=74831013 groups=["ball"]]
+position = Vector2(-1425, 257)
+
+[node name="Ramp" type="RigidBody2D" parent="." unique_id=563151712]
+position = Vector2(-2262, -4594)
+collision_layer = 2
+collision_mask = 2
+freeze = true
+freeze_mode = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Ramp" unique_id=1241305863]
+texture = ExtResource("17_7p18o")
+
+[node name="Inner Collision" type="CollisionPolygon2D" parent="Ramp" unique_id=1974112043]
+light_mask = 2
+visibility_layer = 2
+polygon = PackedVector2Array(-678, 595, -739, 487, -788, 377, -837, 208, -874, -9, -892, -191, -865, -333, -810, -429, -733, -498, -624, -549, 663, -471, 743, -459, 810, -424, 839, -387, 865, -332, 882, -250, 892, -110, 892, -35, 878, 67, 846, 149, 817, 202, 739, 261, 698, 301, 553, 363, 535, 374, 481, 444, 467, 430, 535, 355, 699, 278, 810, 188, 865, 52, 879, -97, 864, -254, 830, -373, 793, -420, 732, -446, 659, -459, -629, -535, -722, -486, -797, -422, -854, -323, -885, -192, -867, -18, -828, 199, -779, 364, -663, 588)
+
+[node name="outer collsion" type="CollisionPolygon2D" parent="Ramp" unique_id=270131720]
+light_mask = 2
+visibility_layer = 2
+polygon = PackedVector2Array(679, 608, 760, 523, 802, 438, 886, 372, 949, 300, 1011, 189, 1049, 85, 1059, -31, 1056, -162, 1047, -296, 1024, -397, 972, -488, 918, -549, 851, -593, 764, -622, 648, -642, 460, -656, -603, -713, -652, -714, -714, -695, -776, -666, -849, -619, -928, -548, -977, -488, -1026, -374, -1054, -268, -1059, -150, -1050, -40, -1028, 118, -976, 332, -941, 444, -889, 565, -807, 693, -780, 706, -796, 718, -831, 714, -949, 518, -1032, 211, -1076, -56, -1076, -326, -978, -539, -794, -689, -647, -746, 9, -707, 640, -673, 793, -644, 902, -598, 987, -512, 1042, -409, 1061, -320, 1074, -209, 1074, -27, 1063, 89, 1023, 200, 958, 308, 890, 385, 811, 455, 771, 536, 693, 625)
+
+[node name="RampEntryPoint" type="Area2D" parent="Ramp" unique_id=856405532 groups=["ball"]]
+position = Vector2(641, 463)
+script = ExtResource("18_5wbyi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ramp/RampEntryPoint" unique_id=1808043903]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(83, -70)
+shape = SubResource("CircleShape2D_bp7bh")
+
+[node name="RampExitPoint" type="Area2D" parent="Ramp" unique_id=1163056369 groups=["ball"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("19_maxqo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ramp/RampExitPoint" unique_id=1991378486]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(-781, 585)
+shape = SubResource("CircleShape2D_e1dx8")
+
+[connection signal="body_entered" from="drain" to="." method="_on_drain_body_entered"]
