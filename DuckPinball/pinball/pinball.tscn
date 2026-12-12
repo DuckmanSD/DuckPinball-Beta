@@ -460,9 +460,6 @@ position = Vector2(-2962, -1957)
 [node name="BumperLogic9" parent="." unique_id=437204310 instance=ExtResource("14_4da2q")]
 position = Vector2(-1729, -1962)
 
-[node name="BumperLogic10" parent="." unique_id=1716525870 instance=ExtResource("23_e1dx8")]
-position = Vector2(-1870, -4174)
-
 [node name="BumperLogic11" parent="." unique_id=44708039 instance=ExtResource("23_e1dx8")]
 position = Vector2(-2120, -3914)
 
