@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cye6lwkamck5a" path="res://Flippers/left_flipper.gd" id="1_e78sp"]
 [ext_resource type="Script" uid="uid://c21svx24vn8kv" path="res://GameManagement/GameManager.gd" id="1_q2wd1"]
-[ext_resource type="Script" uid="uid://bdsmigh4b2o11" path="res://addons/godot_retro/effects/compositor/lens_distortion_effect.gd" id="2_4da2q"]
 [ext_resource type="Script" uid="uid://ciacy31l7ebqw" path="res://Flippers/right_flipper.gd" id="2_48gu3"]
 [ext_resource type="Script" uid="uid://brj5m3ney5x5v" path="res://Scoring/scorelabel.gd" id="2_xi5f0"]
 [ext_resource type="Texture2D" uid="uid://bnnc4vts3kw0q" path="res://Sprites/water-background.jpg" id="4_10vck"]
@@ -20,24 +19,6 @@
 [ext_resource type="Script" uid="uid://bsas2trlnjtra" path="res://ramp_entry_point.gd" id="18_5wbyi"]
 [ext_resource type="Script" uid="uid://cxkkn1trxov4h" path="res://RampExitPoint.gd" id="19_maxqo"]
 [ext_resource type="Script" uid="uid://meho5c3np1or" path="res://booster.gd" id="20_5wbyi"]
-
-[sub_resource type="Environment" id="Environment_10vck"]
-
-[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_4da2q"]
-
-[sub_resource type="CompositorEffect" id="CompositorEffect_10vck"]
-resource_local_to_scene = false
-resource_name = ""
-enabled = true
-effect_callback_type = 4
-needs_motion_vectors = false
-needs_normal_roughness = false
-script = ExtResource("2_4da2q")
-metadata/_custom_type_script = "uid://bdsmigh4b2o11"
-
-[sub_resource type="Compositor" id="Compositor_k0rxo"]
-resource_local_to_scene = true
-compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_10vck")])
 
 [sub_resource type="SystemFont" id="SystemFont_l3bw0"]
 subpixel_positioning = 0
@@ -65,15 +46,14 @@ radius = 81.00617
 radius = 91.197586
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iej7c"]
-radius = 440.00113
+radius = 781.2074
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_mc4qy"]
+a = Vector2(-96, 18)
+b = Vector2(8, -110)
 
 [node name="Pinball" type="Node2D" unique_id=508254275 groups=["ball"]]
 script = ExtResource("1_q2wd1")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=530848270]
-environment = SubResource("Environment_10vck")
-camera_attributes = SubResource("CameraAttributesPractical_4da2q")
-compositor = SubResource("Compositor_k0rxo")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1635837864]
 
@@ -106,9 +86,6 @@ freeze_mode = 1
 position = Vector2(-2273, -1572)
 texture = ExtResource("5_10vck")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Outer Barrior" unique_id=772294861]
-polygon = PackedVector2Array(-3152, -3340, -3150, -3880, -3138, -3977, -3078, -4083, -2996, -4163, -2891, -4223, -2735, -4233, -1840, -4239, -1696, -4204, -1634, -4122, -1534, -3979, -1530, -3861, -1532, -3459, -1542, -3385, -1546, -3325, -1587, -3245, -1649, -3188, -1688, -3169, -1716, -3124, -1583, -3021, -1488, -2941, -1265, -2949, -1246, -3578, -1285, -4330, -3312, -4344, -3339, -3625, -3319, -2196, -3039, -2239, -2988, -2339, -2731, -2701, -2715, -2726, -2737, -2750, -3095, -3060, -3138, -3138, -3152, -3198)
-
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Outer Barrior" unique_id=2082324913]
 polygon = PackedVector2Array(-2669, -1231, -2624, -1266, -2827, -1512, -2848, -1515, -2860, -1495, -2846, -1446)
 
@@ -117,6 +94,18 @@ polygon = PackedVector2Array(-2018, -1266, -1975, -1231, -1802, -1451, -1794, -1
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Outer Barrior" unique_id=1772856578]
 polygon = PackedVector2Array(-3264, -2247, -3036, -2247, -3042, -2192, -3043, -2101, -3015, -2009, -2957, -1864, -2933, -1795, -2933, -1687, -2942, -1638, -2966, -1591, -3091, -1450, -3130, -1388, -3144, -1329, -3150, -956, -3152, -343, -3148, 348, -3139, 413, -3122, 471, -3079, 507, -2599, 861, -2552, 878, -2498, 895, -2501, 1090, -2177, 1086, -2183, 889, -2134, 889, -1577, 490, -1542, 443, -1530, 374, -1530, -1315, -1566, -1422, -1654, -1521, -1748, -1630, -1755, -1778, -1716, -1898, -1675, -2020, -1682, -2213, -1722, -2314, -1853, -2473, -1980, -2633, -2040, -2687, -2046, -2713, -1793, -3026, -1515, -2796, -1500, -2760, -1485, -2696, -1476, -2631, -1478, 548, -1345, 552, -1341, -2631, -1362, -2730, -1405, -2856, -1478, -2936, -1699, -3107, -1294, -3013, -1255, 1255, -3221, 1214, -3495, 919)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Outer Barrior" unique_id=125299465]
+polygon = PackedVector2Array(-1654, -4164, -1772, -4050, -1676, -4106, -1584, -4146, -1592, -4183)
+
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Outer Barrior" unique_id=1003427718]
+polygon = PackedVector2Array(-1489, -3933, -1566, -3852, -1496, -3966, -1456, -3981, -1445, -3944)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Outer Barrior" unique_id=1419045068]
+polygon = PackedVector2Array(-3249, -2221, -3036, -2236, -2753, -2677, -2738, -2750, -3113, -3085, -3146, -3158, -3143, -3916, -3044, -4136, -2919, -4210, -2812, -4243, -1808, -4235, -1691, -4202, -1661, -4147, -1713, -4118, -1782, -4038, -1757, -4026, -1700, -4096, -1548, -4161, -1414, -4276, -3260, -4289)
+
+[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Outer Barrior" unique_id=1225278312]
+polygon = PackedVector2Array(-1312, -4151, -1438, -4028, -1483, -3948, -1570, -3855, -1556, -3844, -1530, -3874, -1536, -3370, -1555, -3308, -1600, -3239, -1647, -3192, -1695, -3167, -1712, -3139, -1708, -3111, -1661, -3077, -1308, -2985)
 
 [node name="ball" type="RigidBody2D" parent="." unique_id=1270585292 groups=["ball"]]
 position = Vector2(-1421, 218)
@@ -267,57 +256,66 @@ position = Vector2(-1429, 760)
 [node name="PlungerSpawn" type="Marker2D" parent="." unique_id=74831013 groups=["ball"]]
 position = Vector2(-1425, 257)
 
-[node name="Ramp" type="RigidBody2D" parent="." unique_id=563151712]
+[node name="TopRightRamp" type="RigidBody2D" parent="." unique_id=563151712]
 position = Vector2(-2254, -4473)
 collision_layer = 2
 collision_mask = 2
 freeze = true
 freeze_mode = 1
 
-[node name="Sprite2D" type="Sprite2D" parent="Ramp" unique_id=1241305863]
+[node name="Sprite2D" type="Sprite2D" parent="TopRightRamp" unique_id=1241305863]
 texture = ExtResource("17_7p18o")
 
-[node name="Inner Collision" type="CollisionPolygon2D" parent="Ramp" unique_id=1974112043]
+[node name="Inner Collision" type="CollisionPolygon2D" parent="TopRightRamp" unique_id=1974112043]
 light_mask = 2
 visibility_layer = 2
 polygon = PackedVector2Array(-678, 595, -739, 487, -788, 377, -837, 208, -874, -9, -892, -191, -865, -333, -810, -429, -733, -498, -624, -549, 663, -471, 743, -459, 810, -424, 839, -387, 865, -332, 882, -250, 892, -110, 892, -35, 878, 67, 846, 149, 817, 202, 739, 261, 698, 301, 553, 363, 535, 374, 481, 444, 467, 430, 535, 355, 699, 278, 810, 188, 865, 52, 879, -97, 864, -254, 830, -373, 793, -420, 732, -446, 659, -459, -629, -535, -722, -486, -797, -422, -854, -323, -885, -192, -867, -18, -828, 199, -779, 364, -663, 588)
 
-[node name="outer collsion" type="CollisionPolygon2D" parent="Ramp" unique_id=270131720]
+[node name="outer collsion" type="CollisionPolygon2D" parent="TopRightRamp" unique_id=270131720]
 light_mask = 2
 visibility_layer = 2
 polygon = PackedVector2Array(679, 608, 760, 523, 802, 438, 886, 372, 949, 300, 1011, 189, 1049, 85, 1059, -31, 1056, -162, 1047, -296, 1024, -397, 972, -488, 918, -549, 851, -593, 764, -622, 648, -642, 460, -656, -603, -713, -652, -714, -714, -695, -776, -666, -849, -619, -928, -548, -977, -488, -1026, -374, -1054, -268, -1059, -150, -1050, -40, -1028, 118, -976, 332, -941, 444, -889, 565, -807, 693, -780, 706, -796, 718, -831, 714, -949, 518, -1032, 211, -1076, -56, -1076, -326, -978, -539, -794, -689, -647, -746, 9, -707, 640, -673, 793, -644, 902, -598, 987, -512, 1042, -409, 1061, -320, 1074, -209, 1074, -27, 1063, 89, 1023, 200, 958, 308, 890, 385, 811, 455, 771, 536, 693, 625)
 
-[node name="RampEntryPoint" type="Area2D" parent="Ramp" unique_id=856405532 groups=["ball"]]
+[node name="RampEntryPoint" type="Area2D" parent="TopRightRamp" unique_id=856405532 groups=["ball"]]
 position = Vector2(641, 463)
 collision_layer = 3
 script = ExtResource("18_5wbyi")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ramp/RampEntryPoint" unique_id=1808043903]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopRightRamp/RampEntryPoint" unique_id=1808043903]
 light_mask = 2
 visibility_layer = 2
-position = Vector2(61, -57)
+position = Vector2(167, -131)
 shape = SubResource("CircleShape2D_bp7bh")
 
-[node name="RampExitPoint" type="Area2D" parent="Ramp" unique_id=1163056369 groups=["ball"]]
+[node name="RampExitPoint" type="Area2D" parent="TopRightRamp" unique_id=1163056369 groups=["ball"]]
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("19_maxqo")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ramp/RampExitPoint" unique_id=1991378486]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopRightRamp/RampExitPoint" unique_id=1991378486]
 light_mask = 2
 visibility_layer = 2
-position = Vector2(-781, 585)
+position = Vector2(-712, 686)
 shape = SubResource("CircleShape2D_e1dx8")
 
-[node name="Booster" type="Area2D" parent="Ramp" unique_id=901893416]
+[node name="Booster" type="Area2D" parent="TopRightRamp" unique_id=901893416]
 position = Vector2(793, 348)
 script = ExtResource("20_5wbyi")
+boost_strength = 700.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ramp/Booster" unique_id=194487858]
-position = Vector2(88, -503)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopRightRamp/Booster" unique_id=194487858]
+position = Vector2(413, -593)
 shape = SubResource("CircleShape2D_iej7c")
 
-[node name="BoostDirection" type="Marker2D" parent="Ramp/Booster" unique_id=1386558084]
+[node name="BoostDirection" type="Marker2D" parent="TopRightRamp/Booster" unique_id=1386558084]
 position = Vector2(115, -149)
+
+[node name="OneWayFlapper for Plunger" type="StaticBody2D" parent="." unique_id=1588621686]
+position = Vector2(-1716, -3033)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OneWayFlapper for Plunger" unique_id=1018104038]
+position = Vector2(4, 4)
+shape = SubResource("SegmentShape2D_mc4qy")
+one_way_collision = true
 
 [connection signal="body_entered" from="drain" to="." method="_on_drain_body_entered"]
