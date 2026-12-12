@@ -8,6 +8,8 @@ func _on_drain_body_entered(body: Node2D) -> void:
 	if body.is_in_group("ball") and body is RigidBody2D:
 		reset_ball(body)
 
+
+
 func reset_ball(ball: RigidBody2D) -> void:
 	# Defer the physics state reset to avoid engine errors during collision callbacks
 	call_deferred("_apply_ball_reset", ball)
